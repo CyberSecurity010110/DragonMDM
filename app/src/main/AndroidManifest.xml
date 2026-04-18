@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <permission
+        android:name="com.dragonmdm.permission.SOVEREIGN_COMMAND"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.dragonmdm.permission.SOVEREIGN_COMMAND" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="DragonMDM"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="DragonMDM"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".DragonWatchdogService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="System integrity monitoring and threat detection" />
+        </service>
+
+        <receiver
+            android:name=".DragonDeviceAdminReceiver"
+            android:description="@string/device_admin_description"
+            android:label="DragonMDM Admin"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".SovereignIPCReceiver"
+            android:exported="true"
+            android:permission="com.dragonmdm.permission.SOVEREIGN_COMMAND">
+            <intent-filter>
+                <action android:name="com.dragonmdm.action.DRAGON_TERMUX_COMMAND" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ThreatHeuristics"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.dragonmdm.ACTION_PARLEY_RECEIVED" />
+                <action android:name="com.dragonmdm.ACTION_LEVEL_5_BREACH" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".DragonVpnService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>

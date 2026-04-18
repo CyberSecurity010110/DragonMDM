@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DragonMDM</string>
+    <string name="device_admin_description">DragonMDM Advanced Protection System. Provides remote wipe, lock, and system hardening capabilities.</string>
+</resources>
